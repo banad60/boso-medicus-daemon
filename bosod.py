@@ -4,8 +4,9 @@
 #
 # BOSO Daemon
 #
-# Version: 0.6.1
+# Version: 0.6.2
 #
+import config
 
 import asyncio
 from datetime import datetime
@@ -19,7 +20,7 @@ from boso.storage import (
 from boso.logger import log
 
 
-VERSION = "0.6.1"
+VERSION = "0.6.2"
 
 ble = BosoBLE()
 
@@ -126,7 +127,8 @@ async def main():
             if dev is None:
 
                 print("kein Gerät")
-                await asyncio.sleep(2)
+                # await asyncio.sleep(2)
+                await asyncio.sleep(config.SCAN_TIMEOUT)
                 continue
 
             print()
@@ -141,12 +143,14 @@ async def main():
 
             log(2, "[STATE] CONNECT")
 
-            print("Verbinde ...")
+            # print("Verbinde ...")
+            log(2, "Verbinde ...")
 
             await ble.connect()
 
-            print("Verbunden.")
-            print()
+            # print("Verbunden.")
+            # print()
+            log(2, "Verbunden")
 
             #
             # NOTIFY
@@ -161,8 +165,9 @@ async def main():
                 log(1, "Notifications konnten nicht aktiviert werden.")
                 continue
 
-            print("Warte auf Messungen ...")
-            print()
+            # print("Warte auf Messungen ...")
+            # print()
+            log(2, "Warte auf Messungen ...")
 
             #
             # WAIT
@@ -198,8 +203,10 @@ async def main():
 
                 if disconnected:
 
-                    print("Getrennt.")
-                    print()
+                    # print("Getrennt.")
+                    # print()
+                    log(2, "Getrennt. ...")
+
 
             await asyncio.sleep(2)
 
