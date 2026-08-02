@@ -4,19 +4,15 @@
 #
 # BOSO Messwertspeicherung
 #
-# Version: 1.1.0
+# Version: 1.2.0
 #
 
 from pathlib import Path
 import csv
+import config
 
 
-VERSION = "1.1.0"
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
-CSV_FILE = DATA_DIR / "measurements.csv"
+VERSION = "1.2.0"
 
 
 def ensure_storage():
@@ -24,11 +20,14 @@ def ensure_storage():
     Legt das Datenverzeichnis und die CSV-Datei an.
     """
 
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    csv_path = Path(config.CSV_FILE)
+    csv_dir = csv_path.parent
 
-    if not CSV_FILE.exists():
+    csv_dir.mkdir(parents=True, exist_ok=True)
 
-        with open(CSV_FILE, "w", newline="", encoding="utf-8") as f:
+    if not csv_path.exists():
+
+        with open(csv_path, "w", newline="", encoding="utf-8") as f:
 
             writer = csv.writer(f)
 
@@ -61,7 +60,9 @@ def save_measurement(m):
 
     ensure_storage()
 
-    with open(CSV_FILE, "a", newline="", encoding="utf-8") as f:
+    csv_path = Path(config.CSV_FILE)
+
+    with open(csv_path, "a", newline="", encoding="utf-8") as f:
 
         writer = csv.writer(f)
 
@@ -74,4 +75,3 @@ def save_measurement(m):
             m["map"],
             m["pulse"]
         ])
-
