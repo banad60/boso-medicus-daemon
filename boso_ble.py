@@ -4,8 +4,9 @@
 #
 # BOSO medicus Bluetooth LE Funktionen
 #
-# Version: 0.4.2
+# Version: 0.4.3
 #
+import config
 
 import asyncio
 
@@ -54,7 +55,7 @@ class BosoBLE:
 
     # ---------------------------------------------------------
 
-    async def scan(self, timeout=5):
+    async def scan(self, timeout=config.SCAN_TIMEOUT):
 
         log(3, "[BLE] scan()")
 

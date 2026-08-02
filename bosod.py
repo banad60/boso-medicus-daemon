@@ -4,7 +4,7 @@
 #
 # BOSO Daemon
 #
-# Version: 0.6.2
+# Version: 0.6.3
 #
 import config
 
@@ -20,7 +20,7 @@ from boso.storage import (
 from boso.logger import log
 
 
-VERSION = "0.6.2"
+VERSION = "0.6.3"
 
 ble = BosoBLE()
 
@@ -122,7 +122,7 @@ async def main():
 
             print("Suche BOSO ...")
 
-            dev = await ble.scan(5)
+            dev = await ble.scan(config.SCAN_TIMEOUT)
 
             if dev is None:
 
