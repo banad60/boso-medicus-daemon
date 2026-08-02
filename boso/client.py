@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-
+#
+# Version 0.1.1
+#
 from bleak import BleakClient
 
-from .protocol import COMMAND_UUID
+from .protocol import BOSO_CHAR
 
 
 class BosoClient:
@@ -31,4 +33,4 @@ class BosoClient:
         await self.client.stop_notify(uuid)
 
     async def send(self, data):
-        await self.write(COMMAND_UUID, data)
+        await self.write(BOSO_CHAR, data)

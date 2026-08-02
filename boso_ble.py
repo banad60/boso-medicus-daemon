@@ -4,7 +4,7 @@
 #
 # BOSO medicus Bluetooth LE Funktionen
 #
-# Version: 0.4.3
+# Version: 0.4.4
 #
 import config
 
@@ -15,14 +15,17 @@ from bleak import BleakScanner
 
 from boso.logger import log
 
+from boso.protocol import BOSO_SERVICE, BOSO_CHAR, BP_SERVICE, BP_MEASURE
 
 class BosoBLE:
 
-    BOSO_SERVICE = "233bf000-5a34-1b6d-975c-000d5690abe4"
-    BOSO_CHAR    = "233bf001-5a34-1b6d-975c-000d5690abe4"
+    # UUIDs aus protocol.py importiert
 
-    BP_SERVICE   = "00001810-0000-1000-8000-00805f9b34fb"
-    BP_MEASURE   = "00002a35-0000-1000-8000-00805f9b34fb"
+    async def enable_measurements(self, callback):
+        await self.client.start_notify(
+            BP_MEASURE,  # direkt nutzen
+            callback
+        )
 
     # ---------------------------------------------------------
 
@@ -69,7 +72,7 @@ class BosoBLE:
 
             log(4, f"[BLE] {name} {d.address}")
 
-            if "boso" in name.lower():
+            if config.DEVICE_SEARCH_NAME.lower() in name.lower():
 
                 self.device = d
 
@@ -237,12 +240,12 @@ class BosoBLE:
 
         log(2, "[BLE] enable_measurements()")
 
-        for attempt in range(3):
+        for attempt in range(config.NOTIFY_RETRY_ATTEMPTS):
 
             try:
 
                 await self.client.start_notify(
-                    self.BP_MEASURE,
+                    BP_MEASURE,
                     callback
                 )
 
@@ -260,7 +263,7 @@ class BosoBLE:
                     f"[BLE] Notify Versuch {attempt+1}: {repr(e)}"
                 )
 
-                await asyncio.sleep(1)
+                await asyncio.sleep(config.NOTIFY_RETRY_DELAY)
 
         return False
 
@@ -274,7 +277,7 @@ class BosoBLE:
         try:
 
             await self.client.stop_notify(
-                self.BP_MEASURE
+                BP_MEASURE
             )
 
             log(
@@ -300,7 +303,7 @@ class BosoBLE:
         )
 
         await self.client.start_notify(
-            self.BOSO_CHAR,
+            BOSO_CHAR,
             callback
         )
 
@@ -314,7 +317,7 @@ class BosoBLE:
         try:
 
             await self.client.stop_notify(
-                self.BOSO_CHAR
+                BOSO_CHAR
             )
 
         except Exception as e:

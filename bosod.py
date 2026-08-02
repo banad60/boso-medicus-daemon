@@ -4,7 +4,7 @@
 #
 # BOSO Daemon
 #
-# Version: 0.6.3
+# Version: 0.6.4
 #
 import config
 
@@ -20,7 +20,7 @@ from boso.storage import (
 from boso.logger import log
 
 
-VERSION = "0.6.3"
+VERSION = "0.6.4"
 
 ble = BosoBLE()
 
@@ -50,7 +50,7 @@ async def notification(sender, data):
         # Dummy-Datensatz ignorieren
         #
 
-        if m["sys"] == 2047:
+        if m["sys"] == config.DUMMY_MEASUREMENT_THRESHOLD:
 
             log(4, "[DECODER] Dummy-Datensatz")
             return
@@ -64,7 +64,7 @@ async def notification(sender, data):
         if ble.device:
             m["device"] = ble.device.name.strip()
         else:
-            m["device"] = "BOSO"
+            m["device"] = config.DEVICE_NAME
 
         m["user"] = 0
 
@@ -208,7 +208,7 @@ async def main():
                     log(2, "Getrennt. ...")
 
 
-            await asyncio.sleep(2)
+            await asyncio.sleep(config.RECONNECT_DELAY)
 
 # ---------------------------------------------------------
 

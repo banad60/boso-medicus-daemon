@@ -3,7 +3,7 @@
 #
 # BOSO medicus Bluetooth Library
 #
-# Version 0.2.0
+# Version 0.2.1
 #
 
 """
@@ -22,17 +22,22 @@ Der Daemon (bosod.py) verwendet ausschließlich die öffentliche
 Schnittstelle dieses Pakets.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .protocol import (
-    SERVICE_UUID,
-    COMMAND_UUID,
+    BOSO_SERVICE,
+    BOSO_CHAR,
+    BP_SERVICE,
+    BP_MEASURE,
 )
 
 from .client import BosoClient
 
 __all__ = [
-    "SERVICE_UUID",
-    "COMMAND_UUID",
+    "BOSO_SERVICE",
+    "BOSO_CHAR",
+    "BP_SERVICE",
+    "BP_MEASURE",
     "BosoClient",
 ]
+
